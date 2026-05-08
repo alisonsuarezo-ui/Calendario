@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Viaje a Brasil ✈️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d12;
+    --surface: #16141e;
+    --card: #1d1a28;
+    --rose: #ff7eb3;
+    --rose-dim: #d4588a;
+    --teal: #00e5c8;
+    --gold: #ffc96b;
+    --purple: #c084fc;
+    --white: #f5f0ff;
+    --muted: #8a839e;
+    --border: #2a2535;
+    --progress-bg: #231f30;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle gradient blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,126,179,0.07) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+    border-radius: 50%;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,229,200,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+    border-radius: 50%;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* ========== HEADER ========== */
+  header {
+    padding: 48px 0 24px;
+    text-align: center;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(255,126,179,0.15), rgba(192,132,252,0.15));
+    border: 1px solid rgba(255,126,179,0.3);
+    color: var(--rose);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 9vw, 5.5rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--white) 20%, var(--rose) 55%, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-title em {
+    font-style: italic;
+    display: block;
+    font-size: 0.7em;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .header-subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  .hero-emoji {
+    font-size: 3rem;
+    display: block;
+    margin: 14px auto 0;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  /* decorative line */
+  .header-deco {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 16px 0 0;
+    color: rgba(255,126,179,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+  }
+  .header-deco::before, .header-deco::after {
+    content: ''; flex: 1; max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,126,179,0.4));
+  }
+  .header-deco::after { transform: scaleX(-1); }
+
+  /* ========== META CARD ========== */
+  .meta-card {
+    background: linear-gradient(135deg, #1a0f20 0%, #0f1a20 100%);
+    border: 1px solid rgba(255,126,179,0.25);
+    border-radius: 24px;
+    padding: 28px 36px;
+    margin: 28px 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 0 60px rgba(255,126,179,0.06), 0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .meta-card::after {
+    content: '🌴';
+    position: absolute;
+    right: -8px; top: -14px;
+    font-size: 8rem;
+    opacity: 0.05;
+    transform: rotate(10deg);
+  }
+  .meta-stat label {
+    font-size: 0.65rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 800;
+  }
+  .meta-stat .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-top: 4px;
+  }
+  .meta-stat .value.editable-field {
+    cursor: pointer;
+    border-bottom: 2px dashed rgba(255,126,179,0.5);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+    display: inline-block;
+  }
+  .meta-stat .value.editable-field:hover { color: var(--rose); }
+  .meta-stat input.editing {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--rose);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    width: 100%;
+    outline: none;
+  }
+  .meta-divider { width: 1px; height: 60px; background: var(--border); }
+  .meta-stat.right { text-align: right; }
+
+  /* ========== PROGRESS ========== */
+  .progress-section { margin: 0 0 28px; }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-header span { font-size: 0.75rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+  .progress-header .percent { color: var(--rose); font-size: 1.1rem; font-weight: 900; }
+  .progress-bar-bg {
+    background: var(--progress-bg);
+    border-radius: 100px;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--rose-dim), var(--rose), var(--gold));
+    transition: width 0.9s cubic-bezier(.23,1,.32,1);
+    box-shadow: 0 0 14px rgba(255,126,179,0.5);
+    position: relative;
+  }
+  .progress-bar-fill::after {
+    content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 5px;
+    background: white; border-radius: 100px; opacity: 0.4;
+  }
+
+  /* ========== FRASE BANNER ========== */
+  .frase-banner {
+    background: linear-gradient(90deg, var(--rose-dim) 0%, var(--purple) 50%, var(--rose-dim) 100%);
+    background-size: 200% auto;
+    animation: shimmer 4s linear infinite;
+    border-radius: 14px;
+    padding: 14px 24px;
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,126,179,0.2);
+    font-style: italic;
+  }
+  .frase-banner:hover { transform: scale(1.01); box-shadow: 0 8px 30px rgba(255,126,179,0.3); }
+  @keyframes shimmer { to { background-position: 200% center; } }
+
+  /* ========== CONTROLS ========== */
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .controls-left { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 9px 20px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--rose); color: var(--rose); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dim));
+    border: none;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(255,126,179,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,126,179,0.4); color: #fff; }
+
+  /* ========== MONTH SELECTOR ========== */
+  .month-selector { display: flex; align-items: center; gap: 12px; }
+  .month-selector span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    min-width: 200px;
+    text-align: center;
+    color: var(--white);
+  }
+  .month-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .month-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* ========== CALENDAR ========== */
+  .calendar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .cal-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-day-name {
+    text-align: center;
+    padding: 14px 4px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cal-day-name:first-child, .cal-day-name:last-child { color: var(--rose); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-day {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 8px;
+    min-height: 90px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cal-day:hover { background: rgba(255,126,179,0.04); }
+  .cal-day.empty { background: rgba(0,0,0,0.2); cursor: default; }
+  .cal-day.saved {
+    background: linear-gradient(135deg, rgba(255,126,179,0.10), rgba(192,132,252,0.05));
+    border-color: rgba(255,126,179,0.2);
+  }
+  .cal-day.saved .day-num { color: var(--rose); }
+  .cal-day.today { box-shadow: inset 0 0 0 2px var(--gold); }
+  .cal-day.today .day-num { color: var(--gold); font-weight: 900; }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--white);
+  }
+  .day-saved-badge {
+    display: none;
+    font-size: 0.6rem;
+    background: linear-gradient(90deg, var(--rose), var(--purple));
+    color: #fff;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    width: fit-content;
+  }
+  .cal-day.saved .day-saved-badge { display: block; }
+  .day-amount {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--rose);
+    margin-top: auto;
+  }
+  .day-check {
+    position: absolute;
+    top: 6px; right: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .cal-day.saved .day-check { display: block; }
+
+  /* ========== MODAL ========== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border: 1px solid rgba(255,126,179,0.3);
+    border-radius: 22px;
+    padding: 34px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 0 80px rgba(255,126,179,0.15);
+    animation: modalIn 0.3s cubic-bezier(.23,1,.32,1);
+  }
+  @keyframes modalIn { from { transform: scale(0.88) translateY(20px); opacity: 0; } }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--rose);
+    margin-bottom: 6px;
+  }
+  .modal p { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
+  .modal label { font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .modal input[type="number"], .modal input[type="text"] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+  }
+  .modal input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(255,126,179,0.1); }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* ========== HITOS ========== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--white);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+  .hitos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hito-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .hito-card.reached {
+    border-color: rgba(255,126,179,0.4);
+    box-shadow: 0 0 24px rgba(255,126,179,0.08);
+  }
+  .hito-card.reached::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,126,179,0.07), rgba(192,132,252,0.04));
+  }
+  .hito-percent {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--muted);
+  }
+  .hito-card.reached .hito-percent { color: var(--rose); }
+  .hito-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
+  .hito-card.reached .hito-label { color: var(--white); }
+  .hito-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .hito-reached-tag {
+    display: none;
+    font-size: 0.62rem;
+    background: linear-gradient(90deg, var(--rose), var(--purple));
+    color: #fff;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 100px;
+    margin-top: 8px;
+    width: fit-content;
+  }
+  .hito-card.reached .hito-reached-tag { display: block; }
+
+  /* ========== RESUMEN ========== */
+  .resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .resumen-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .resumen-card:hover { border-color: rgba(255,126,179,0.2); }
+  .resumen-icon { font-size: 1.7rem; margin-bottom: 8px; }
+  .resumen-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .resumen-label { font-size: 0.68rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+  /* ========== FRASES ========== */
+  .frases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .frase-card {
+    background: var(--card);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 18px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .frase-card::before { content: '✦ '; color: var(--rose); font-style: normal; font-size: 0.7rem; }
+  .frase-card:nth-child(2) { border-color: var(--purple); }
+  .frase-card:nth-child(2)::before { color: var(--purple); }
+  .frase-card:nth-child(3) { border-color: var(--gold); }
+  .frase-card:nth-child(3)::before { color: var(--gold); }
+  .frase-card:nth-child(4) { border-color: var(--teal); }
+  .frase-card:nth-child(4)::before { color: var(--teal); }
+  .frase-card:nth-child(5) { border-color: var(--rose); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    text-align: center;
+    padding: 28px 0 40px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    line-height: 1.8;
+  }
+
+  /* ========== TOAST ========== */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dim));
+    color: #fff;
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    z-index: 200;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(.23,1,.32,1);
+    box-shadow: 0 8px 24px rgba(255,126,179,0.3);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 600px) {
+    .meta-card { grid-template-columns: 1fr; gap: 14px; }
+    .meta-divider { width: 100%; height: 1px; }
+    .meta-stat.right { text-align: left; }
+    .cal-day { min-height: 64px; padding: 6px 4px; }
+    .day-num { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-badge">✈️ &nbsp; Mi Calendario de Ahorro</div>
+    <h1 class="header-title">
+      Rumbo a Brasil
+      <em>mi gran aventura</em>
+    </h1>
+    <span class="hero-emoji">🌴</span>
+    <div class="header-deco">✦ &nbsp; sueña · ahorra · viaja &nbsp; ✦</div>
+    <p class="header-subtitle">Haz clic en los días para registrar tus ahorros · Edita tu meta cuando quieras</p>
+  </header>
+
+  <!-- ========== META CARD ========== -->
+  <div class="meta-card">
+    <div class="meta-stat">
+      <label>✨ Mi Sueño</label>
+      <div class="value editable-field" id="metaNombre" onclick="editField('metaNombre')">VIAJE A BRASIL</div>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-stat right">
+      <label>💸 Monto Objetivo</label>
+      <div class="value editable-field" id="metaMonto" onclick="editField('metaMonto')">$6.000.000</div>
+    </div>
+  </div>
+
+  <!-- ========== PROGRESS ========== -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>✈️ Tu progreso hacia Brasil</span>
+      <span class="percent" id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ========== FRASE BANNER ========== -->
+  <div class="frase-banner" id="fraseBanner" onclick="nextFrase()">
+    "Brasil no es solo un destino, es la recompensa a tu disciplina" 🌊 — Toca para cambiar
+  </div>
+
+  <!-- ========== RESUMEN ========== -->
+  <div class="resumen-grid">
+    <div class="resumen-card">
+      <div class="resumen-icon">💵</div>
+      <div class="resumen-value" id="statAhorrado">$0</div>
+      <div class="resumen-label">Total Ahorrado</div>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-icon">🧳</div>
+      <div class="resumen-value" id="statFalta">$6.000.000</div>
+      <div class="resumen-label">Falta para el Viaje</div>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-icon">📅</div>
+      <div class="resumen-value" id="statDias">0</div>
+      <div class="resumen-label">Días Guardados</div>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-icon">⚡</div>
+      <div class="resumen-value" id="statPromedio">$0</div>
+      <div class="resumen-label">Promedio por Día</div>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-icon">🗓️</div>
+      <div class="resumen-value" id="statMensual">$500.000</div>
+      <div class="resumen-label">Meta Mensual</div>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-icon">🕐</div>
+      <div class="resumen-value" id="statRestante">12 meses</div>
+      <div class="resumen-label">Tiempo Estimado</div>
+    </div>
+  </div>
+
+  <!-- ========== CALENDARIO ========== -->
+  <div class="controls">
+    <div class="controls-left">
+      <button class="btn btn-primary" onclick="openAddModal(null)">+ Registrar Ahorro</button>
+    </div>
+    <div class="month-selector">
+      <button class="month-btn" onclick="changeMonth(-1)">◀</button>
+      <span id="monthLabel">Enero 2025</span>
+      <button class="month-btn" onclick="changeMonth(1)">▶</button>
+    </div>
+  </div>
+
+  <div class="calendar-wrap">
+    <div class="cal-header-row">
+      <div class="cal-day-name">Dom</div>
+      <div class="cal-day-name">Lun</div>
+      <div class="cal-day-name">Mar</div>
+      <div class="cal-day-name">Mié</div>
+      <div class="cal-day-name">Jue</div>
+      <div class="cal-day-name">Vie</div>
+      <div class="cal-day-name">Sáb</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <!-- ========== HITOS ========== -->
+  <div class="section-title">🏆 Hitos del Viaje</div>
+  <div class="hitos-grid" id="hitosGrid"></div>
+
+  <!-- ========== FRASES ========== -->
+  <div class="section-title">💬 Frases que me inspiran</div>
+  <div class="frases-grid">
+    <div class="frase-card">Cada vez que digo no a un gasto, digo sí a las playas de Brasil.</div>
+    <div class="frase-card">Viajar no es un lujo, es la meta de quien planifica con amor.</div>
+    <div class="frase-card">El carnaval, el samba y el mar te esperan — y tú los estás construyendo.</div>
+    <div class="frase-card">No se trata de cuánto ganas, sino de cuánto decides conservar.</div>
+    <div class="frase-card">Cada peso guardado es un paso más cerca del aeropuerto.</div>
+  </div>
+
+  <footer>
+    Hecho con 💗 para tu sueño brasileño · Clic en cualquier día para registrar · Clic en los valores para editar tu meta<br>
+    ✈️ Sueña · Ahorra · Viaja · Repite ✈️
+  </footer>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Registrar Ahorro</h3>
+    <p id="modalSubtitle">¡Un paso más cerca de Brasil! 🌴</p>
+    <label>Monto Ahorrado ($)</label>
+    <input type="number" id="modalAmount" placeholder="Ej: 50000" min="0">
+    <label>Nota (opcional)</label>
+    <input type="text" id="modalNote" placeholder="Ej: No salí a comer hoy 🍽️">
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveDay()">✅ Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script>
+let state = JSON.parse(localStorage.getItem('brasilAhorro') || '{}');
+if (!state.dias) state.dias = {};
+if (!state.meta) state.meta = 6000000;
+if (!state.metaNombre) state.metaNombre = 'VIAJE A BRASIL';
+if (!state.startYear) state.startYear = new Date().getFullYear();
+
+let currentYear = state.startYear;
+let currentMonth = new Date().getMonth();
+let selectedDate = null;
+
+const frases = [
+  '"Brasil no es solo un destino, es la recompensa a tu disciplina" 🌊',
+  '"Cada peso que guardas hoy, mañana se convierte en arena y mar" 🏖️',
+  '"Eres tan poderosa como tu capacidad de esperar lo que mereces" ✨',
+  '"El samba suena mejor cuando tú misma pagaste el boleto" 🎶',
+  '"Viajar es el único gasto que te hace más rica por dentro" 💫',
+  '"Ella ahorró, ella viajó, ella se lo creyó — ¡y así serás tú!" 🌺'
+];
+let fraseIdx = 0;
+
+const HITOS = [
+  { pct: 10, icon: '🌱', label: 'Semillita viajera' },
+  { pct: 25, icon: '✈️', label: 'Reservando sueños' },
+  { pct: 50, icon: '🏖️', label: 'A mitad de ruta' },
+  { pct: 75, icon: '🌴', label: 'Huele a Brasil' },
+  { pct: 90, icon: '🎉', label: '¡Ya casi estás!' },
+  { pct: 100, icon: '🇧🇷', label: '¡Destino cumplido!' },
+];
+
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+function save() { localStorage.setItem('brasilAhorro', JSON.stringify(state)); }
+
+function totalAhorrado() {
+  return Object.values(state.dias).reduce((s, d) => s + (d.amount || 0), 0);
+}
+
+function formatCOP(n) {
+  if (n >= 1000000) return '$' + (n/1000000).toFixed(1).replace('.0','') + 'M';
+  return '$' + Math.round(n).toLocaleString('es-CO');
+}
+function formatFull(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  document.getElementById('monthLabel').textContent = MESES[currentMonth] + ' ' + currentYear;
+  grid.innerHTML = '';
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayData = state.dias[key];
+    const isToday = today.getDate()===d && today.getMonth()===currentMonth && today.getFullYear()===currentYear;
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (dayData ? ' saved' : '') + (isToday ? ' today' : '');
+    el.onclick = () => openAddModal(key);
+    el.innerHTML = `
+      <div class="day-num">${d}</div>
+      <div class="day-saved-badge">GUARDADO</div>
+      ${dayData ? `<div class="day-amount">${formatCOP(dayData.amount)}</div>` : ''}
+      <div class="day-check">💗</div>
+    `;
+    grid.appendChild(el);
+  }
+}
+
+function openAddModal(key) {
+  if (!key) {
+    const t = new Date();
+    key = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  }
+  selectedDate = key;
+  const parts = key.split('-');
+  const label = `${parts[2]} de ${MESES[parseInt(parts[1])-1]}`;
+  document.getElementById('modalTitle').textContent = '🌴 ' + label;
+  document.getElementById('modalSubtitle').textContent = state.dias[key] ? 'Registrado: ' + formatFull(state.dias[key].amount) : '¡Un paso más cerca de Brasil! 🌊';
+  document.getElementById('modalAmount').value = state.dias[key] ? state.dias[key].amount : '';
+  document.getElementById('modalNote').value = state.dias[key] ? (state.dias[key].note || '') : '';
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('modalAmount').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  selectedDate = null;
+}
+
+function saveDay() {
+  const amount = parseFloat(document.getElementById('modalAmount').value);
+  const note = document.getElementById('modalNote').value;
+  if (!amount || amount < 0) { showToast('⚠️ Ingresa un monto válido'); return; }
+  state.dias[selectedDate] = { amount, note };
+  save(); closeModal(); renderAll();
+  showToast('🌴 ¡Ahorro guardado! ' + formatFull(amount));
+}
+
+function renderProgress() {
+  const total = totalAhorrado();
+  const meta = state.meta;
+  const pct = Math.min(100, (total / meta) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressPercent').textContent = pct.toFixed(1) + '%';
+  document.getElementById('statAhorrado').textContent = formatCOP(total);
+  document.getElementById('statFalta').textContent = formatCOP(Math.max(0, meta - total));
+  const dias = Object.keys(state.dias).length;
+  document.getElementById('statDias').textContent = dias;
+  const prom = dias > 0 ? total / dias : 0;
+  document.getElementById('statPromedio').textContent = formatCOP(prom);
+  const mensual = meta / 12;
+  document.getElementById('statMensual').textContent = formatCOP(mensual);
+  const mesesRestantes = total > 0 ? Math.ceil((meta - total) / (total / Math.max(1,dias) * 30)) : 12;
+  document.getElementById('statRestante').textContent = mesesRestantes <= 0 ? '¡LISTO! 🎉' : mesesRestantes + ' meses';
+}
+
+function renderHitos() {
+  const total = totalAhorrado();
+  const meta = state.meta;
+  const grid = document.getElementById('hitosGrid');
+  grid.innerHTML = '';
+  HITOS.forEach(h => {
+    const reached = total >= (meta * h.pct / 100);
+    const div = document.createElement('div');
+    div.className = 'hito-card' + (reached ? ' reached' : '');
+    div.innerHTML = `
+      <div class="hito-icon">${h.icon}</div>
+      <div class="hito-percent">${h.pct}%</div>
+      <div class="hito-label">${h.label}</div>
+      <div class="hito-reached-tag">✅ ¡Alcanzado!</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function nextFrase() {
+  fraseIdx = (fraseIdx + 1) % frases.length;
+  document.getElementById('fraseBanner').textContent = frases[fraseIdx] + ' — Toca para cambiar';
+}
+
+function editField(id) {
+  const el = document.getElementById(id);
+  const input = document.createElement('input');
+  if (id === 'metaMonto') {
+    input.type = 'number';
+    input.value = state.meta;
+    input.className = 'editing';
+  } else {
+    input.type = 'text';
+    input.value = state.metaNombre;
+    input.className = 'editing';
+  }
+  el.replaceWith(input);
+  input.focus(); input.select();
+  const finish = () => {
+    const newEl = document.createElement('div');
+    newEl.id = id;
+    newEl.className = 'value editable-field';
+    newEl.onclick = () => editField(id);
+    if (id === 'metaMonto') {
+      const val = parseFloat(input.value) || 6000000;
+      state.meta = val;
+      newEl.textContent = formatFull(val);
+    } else {
+      const val = input.value.trim().toUpperCase() || 'VIAJE A BRASIL';
+      state.metaNombre = val;
+      newEl.textContent = val;
+    }
+    input.replaceWith(newEl);
+    save(); renderAll();
+    showToast('✏️ ¡Meta actualizada!');
+  };
+  input.addEventListener('blur', finish);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finish(); } });
+}
+
+function changeMonth(dir) {
+  currentMonth += dir;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function renderAll() {
+  renderCalendar(); renderProgress(); renderHitos();
+  const mnEl = document.getElementById('metaNombre');
+  if (mnEl && mnEl.tagName !== 'INPUT') mnEl.textContent = state.metaNombre;
+  const mmEl = document.getElementById('metaMonto');
+  if (mmEl && mmEl.tagName !== 'INPUT') mmEl.textContent = formatFull(state.meta);
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.getElementById('metaNombre').textContent = state.metaNombre;
+document.getElementById('metaMonto').textContent = formatFull(state.meta);
+renderAll();
+</script>
+</body>
+</html>
